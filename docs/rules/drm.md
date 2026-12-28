@@ -1,13 +1,15 @@
 # Protected songs
 
 Concerns: `crates/widevine`, `crates/cenc`, `crates/downloads`, `crates/connect/src/lend.rs`,
+`crates/desktop/src/backend/downloading.rs`, `crates/opium-ffi/src/downloading.rs`,
 `crates/apple-music/src/playback.rs`, `crates/apple-music/src/radio.rs`, `crates/apple-music/examples`,
 `crates/soundcloud/src/stream.rs`, `crates/soundcloud/examples`, `crates/player`,
 `android/app/src/main/java/io/github/honeyslatt/opium/playback`,
 `android/app/src/main/java/io/github/honeyslatt/opium/data/Downloads.kt`
 
 Apple Music's songs and SoundCloud's encrypted ones come through Widevine, Google's protection. Opium does what the user's licence
-allows, and nothing more. A *CDM* is the module that decrypts them.
+allows, and nothing more. A *CDM* is the module that decrypts them. `crates/cenc` and `crates/widevine` were
+written in a clean room, never from Kopuz's code: [the rule](services.md#what-is-known-of-a-service).
 
 ## The CDM
 
@@ -60,7 +62,7 @@ allows, and nothing more. A *CDM* is the module that decrypts them.
 
 - **A protected download is tied to the account that made it**: `Expired` under another, never deleted (owner, 2026-11-11), at
   Stage 2. Until then it plays under any account of its service.
-- **A paused song's session closes after some minutes**, and opens again with a new licence when it resumes; the decrypt thread then
+- **A paused song's session closes after some minutes** (owner), and opens again with a new licence when it resumes; the decrypt thread then
   waits without a timeout, at Stage 5 ([ADR-0041](../adr/0041-a-paused-protected-songs-session-closes-after-a-long-pause.md)). Until
   then the session stays open while paused.
 - **Whether a protected song may go to a UPnP renderer**, where it leaves the app decrypted, is decided at Stage 8. Until then it never does.

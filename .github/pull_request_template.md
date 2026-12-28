@@ -1,6 +1,6 @@
 <!--
 How to start is in CONTRIBUTING.md ("From outside the project"). A change that touches a rule
-marked (owner) in docs/rules/, a dependency, a service or a file's format starts from an issue.
+marked (owner) in docs/rules/, an ADR still in force (docs/adr/README.md), a dependency, a service or a file's format starts from an issue.
 -->
 
 ## What and why

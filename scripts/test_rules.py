@@ -4,7 +4,9 @@ longer exists is refused.
     python3 -I -m unittest discover -s scripts -p 'test_*.py'
 """
 
+import contextlib
 import importlib.util
+import io
 import subprocess
 import tempfile
 import unittest
@@ -74,7 +76,9 @@ class Rules(unittest.TestCase):
         self.refused(PAGE.replace("crates/songs`", "crates/gone`"), "`crates/gone`")
         self.refused(PAGE.replace("crates/songs/src/lib.rs", "crates/songs/src/gone.rs"), "gone.rs")
         self.refused(PAGE.replace("keep_whole", "keep_gone"), "`keep_gone`")
-        self.refused(PAGE.replace("keep_whole", "Song::keptGone"), "`Song::keptGone`")
+        for gone in ("Song::keptGone", "Gone::keep_whole", "Gone", "GONE", "gone.rs"):
+            with self.subTest(gone):
+                self.refused(PAGE.replace("keep_whole", gone), f"`{gone}`")
 
     def test_a_name_that_documents_alone_hold_is_gone(self):
         self.write("docs/other.md", "`keep_gone`\n")
@@ -100,6 +104,38 @@ class Rules(unittest.TestCase):
         self.assertEqual(rules.check(self.root), [])
         self.write("AGENTS.md", "a line\n" * (rules.AGENTS_LINES + 1))
         self.assertIn("AGENTS.md", "".join(rules.check(self.root)))
+
+
+class Asked(unittest.TestCase):
+    """The command, asked about this repository's own files."""
+
+    def ask(self, *paths):
+        out, err = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            code = rules.main([str(rules.ROOT / path) for path in paths])
+        return code, out.getvalue(), err.getvalue()
+
+    def test_the_adrs_are_named_beside_the_pages(self):
+        code, out, _ = self.ask("crates/player")
+        self.assertEqual(code, 0)
+        self.assertIn("docs/rules/drm.md", out)
+        self.assertIn("docs/adr/README.md", out)
+
+    def test_a_file_deleted_has_its_pages_still(self):
+        code, out, _ = self.ask("crates/downloads/src/deleted.rs")
+        self.assertEqual(code, 0)
+        self.assertIn("docs/rules/drm.md", out)
+
+    def test_a_path_unknown_is_said_and_the_next_is_answered(self):
+        code, out, err = self.ask("nowhere/at_all.rs", "crates/player")
+        self.assertEqual(code, 2)
+        self.assertIn("nowhere/at_all.rs: not a file", err)
+        self.assertIn("docs/rules/drm.md", out)
+
+    def test_the_whole_repository_has_every_page(self):
+        _, out, _ = self.ask(".")
+        for page in rules.pages(rules.ROOT):
+            self.assertIn(page.name, out)
 
 
 if __name__ == "__main__":

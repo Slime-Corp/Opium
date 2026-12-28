@@ -12,8 +12,8 @@ machine that the rest of this file names (`agent-headless`, `owner-desktop`, its
 phone). The window has only been run on NixOS: on another distribution the shell builds and tests,
 but the app may find no graphics driver and stop with `FailedToCreateSurfaceForAnyBackend`.
 
-1. **Start from an issue** when the change touches a rule marked `(owner)`
-   ([`docs/rules/`](docs/rules/README.md), and the [ADRs still in force](docs/adr/README.md#topics-without-a-page)), a
+1. **Start from an issue** when the change touches a rule marked `(owner)` in
+   [`docs/rules/`](docs/rules/README.md), an [ADR still in force](docs/adr/README.md#topics-without-a-page), a
    dependency, a service or a file's format: the owner decides those first. A fix can come straight
    as a pull request. The desktop's window (`crates/app-desktop`) and the phone's screens (`ui/`)
    take only fixes for a loss of data, a crash or a security flaw
@@ -122,8 +122,8 @@ scripts/check.sh docs       # the documents only: sizes, rules, changelog, links
   it; it never says that the work is done.
 - `scripts/check.sh docs` checks the documents alone. It fails when `AGENTS.md` passes 1,500 words or
   120 lines, or `docs/PLAN.md` 1,500 words: every agent reads both at every session, so their size is
-  paid each time. Then it checks the pages of rules (`scripts/rules.py`: their form, their length, and that the files and
-  names they cite still exist), that each changelog fragment reads
+  paid each time. Then it checks the pages of rules (`scripts/rules.py`: their form, their length, and that the paths and the
+  code's names they cite still exist), that each changelog fragment reads
   (`scripts/changelog.py`), and the links between the tracked Markdown files (lychee, offline,
   anchors included). Shorten a file that fails by moving its detail to its home: a rule to its
   page, debt to [`docs/debt.md`](docs/debt.md), commands to this file. A milestone done leaves the PLAN: Git keeps it.
@@ -674,7 +674,7 @@ from opening. The cause is not found. What follows is decided in
 
 **Documents:**
 
-- In English, for a newcomer: plain words, the essential first, as short as complete. A term the project coins is
+- In English, for a newcomer, and reread as one: plain words, the essential first, as short as complete. A term the project coins is
   explained where it is used.
 - They describe the code as it is now, limits and debt included. No reference to a conversation that the reader
   cannot see.
