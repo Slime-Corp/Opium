@@ -131,7 +131,9 @@ number there (L1, S2, W3…), and their failing tests are kept beside it.
   runs; on 2026-11-07 twice in two, in a headless Weston at 3840x2160 under its kiosk shell; on
   2026-11-10 once in two, the packaged build never; on 2026-12-24, 16 times in 16 in a headless
   Yuna, 8 with each of two builds, and the packaged build once in one. The cause elsewhere is not
-  known. Frozen with `app-desktop` ([pitfall](../CONTRIBUTING.md#known-pitfalls)).
+  known. Frozen with `app-desktop` ([pitfall](../CONTRIBUTING.md#known-pitfalls)). In a headless Yuna,
+  `yuna msg call capture --to <file>`, which can wait for a still picture (`still_ms`), may replace
+  `crates/app-desktop/src/screenshot.rs` and its fixed wait: not tried with Opium yet.
 - **Text in decomposed Unicode** does not fold for search; `file://localhost/` is read as a
   relative path; a file opened with a name that is not UTF-8 will not open; when mDNS fails to
   start, discovery is never tried again.
