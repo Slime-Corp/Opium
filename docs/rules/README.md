@@ -15,6 +15,8 @@ touches one of these topics writes its page first.
 
 `scripts/rules.py <path>` names the pages that concern a file. Without a path it checks each page's form and length, and that the
 files and names it cites still exist; `scripts/check.sh` runs it so. It cannot tell that a rule is true.
+For a file that Opium keeps in its user's profile, ask about the crate that writes it, which the
+[architecture](../ARCHITECTURE.md#the-files-opium-keeps) names.
 
 ## Changing a rule
 

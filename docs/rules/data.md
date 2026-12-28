@@ -7,8 +7,7 @@ Concerns: `crates/opium-core/src/files.rs`, `crates/opium-core/src/kept.rs`, `cr
 `crates/opium-ffi/src/lists.rs`, `crates/*/formats`,
 `android/app/src/main/java/io/github/honeyslatt/opium/data`
 
-What keeps a file from being lost. Each file, its owner and its
-version are in the [architecture](../ARCHITECTURE.md#the-files-opium-keeps).
+Each file, its owner and its version are in the [architecture](../ARCHITECTURE.md#the-files-opium-keeps).
 
 ## Writing a file
 
@@ -34,7 +33,7 @@ version are in the [architecture](../ARCHITECTURE.md#the-files-opium-keeps).
 - **Three objects are closed to additions**: a stamp (`at`, `device`), a song taken out of a playlist (`removed`), a
   playlist deleted (`deleted`). What is to be said of a change goes beside its stamp.
 - **A new field of the shared state carries its own stamp** (`Latest`), or devices that do not know it can only choose a value by
-  an arbitrary rule.
+  an arbitrary rule. A new part as a whole is kept by an older build, but neither merged nor sent on.
 - **A profile from a newer Opium is refused before anything in it is written** (owner). The message names the file, and says to
   update or to put the copies back.
 - **Before a file is converted, its old bytes are copied beside it**, `<name>.v<version>`, for the user alone. No copy, no
@@ -49,14 +48,14 @@ version are in the [architecture](../ARCHITECTURE.md#the-files-opium-keeps).
 ## Settings
 
 - **Never edit `settings.toml` while Opium runs, nor without a backup**: the app rewrites it whole from memory. Replace a key,
-  never add a second: a duplicate once made the file unreadable, and the owner's settings were lost
+  never add a second: a duplicate once lost the owner's settings
   ([details](../../CONTRIBUTING.md#settings-care)).
 - **A key or a value this build does not know is written back unchanged**, until the user changes that setting.
 
 ## What the devices share
 
 - **Merging ignores order and repetition**: two devices that meet end up alike, whatever was changed where, in whatever
-  order and however often they heard of it. A change to the shared state extends `crates/synced/src/tests.rs`.
+  order and however often heard. A change to the shared state extends `crates/synced/src/tests.rs`.
 - **A deletion is final** (owner): a playlist deleted, or an entry taken out of one, never comes back; a cleared history takes
   every earlier play with it, on every device.
 - **Old plays are seeded only on a true first run**, with no `shared.json` at all, below every real play. A `shared.json` that

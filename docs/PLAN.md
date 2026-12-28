@@ -7,7 +7,8 @@ A milestone ends as [`AGENTS.md`](../AGENTS.md#done) says; its text then goes, a
 ## Now
 
 **Nothing is in progress: Opium waits for its port to uwui**, the owner's UI framework, which comes after SlimeEngine's Stage 6d. Stage 1 and
-the milestones of the wait are done. Meanwhile Opium fixes only a loss of data, a crash, a security flaw or a service that stops working.
+the milestones of the wait are done. Meanwhile Opium fixes only a loss of data, a crash, a security flaw or a service that stops working. A session told only to go on says so and asks the owner,
+unless the field watch below is due.
 
 ## Next
 
