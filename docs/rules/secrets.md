@@ -3,9 +3,11 @@
 Concerns: `crates/browser-signin`, `crates/logging`, `crates/lyrics`, `crates/navidrome`, `crates/connect`,
 `crates/services/src/sign_outs.rs`, `crates/downloads/src/keyring.rs`, `crates/desktop/src/backend.rs`,
 `crates/desktop/src/backend`, `crates/desktop/src/exit.rs`, `crates/desktop/src/log.rs`,
+`crates/desktop/src/settings.rs`, `crates/app-desktop/src/app.rs`, `crates/app-desktop/src/main.rs`,
 `crates/apple-music/src/auth.rs`, `crates/apple-music/src/signin.rs`, `crates/soundcloud/src/signin.rs`,
 `crates/soundcloud/src/reach.rs`, `crates/opium-ffi/src/lib.rs`,
-`android/app/src/main/java/io/github/honeyslatt/opium/data`
+`android/app/src/main/AndroidManifest.xml`, `android/app/src/main/java/io/github/honeyslatt/opium/data`,
+`android/app/src/main/java/io/github/honeyslatt/opium/ui/connect`
 
 Where Opium keeps what opens its user's accounts, and who may hear what. The files and their owners are in the
 [architecture](../ARCHITECTURE.md#the-files-opium-keeps).
@@ -78,5 +80,5 @@ Where Opium keeps what opens its user's accounts, and who may hear what. The fil
   keyring answers. Until then the files above hold.
 - **An account ends at its sign-out**, at Stage 5: it owns its tasks and its files, and one place drops what comes
   after ([ADR-0096](../adr/0096-an-account-ends-at-its-sign-out.md)). Until then the count and its `Fence` hold.
-- **Away from home, iroh is bound only while a paired device has an iroh id**, at Stage 5. Until then it is always
+- **Away from home, iroh is bound only while a paired device has an iroh id** (owner), at Stage 5. Until then it is always
   bound, and reaches n0's servers with nothing paired.

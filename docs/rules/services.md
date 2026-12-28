@@ -1,7 +1,8 @@
 # Honesty towards the services
 
 Concerns: `crates/apple-music`, `crates/soundcloud`, `crates/navidrome`, `crates/services`, `crates/fake-services`,
-`crates/browser-signin`, `crates/desktop/src/soundcloud_browser.rs`, `crates/desktop/src/backend.rs`, `crates/opium-ffi/src/lib.rs`,
+`crates/browser-signin`, `crates/desktop/src/soundcloud_browser.rs`, `crates/desktop/src/backend.rs`,
+`crates/desktop/src/backend`, `crates/opium-ffi/src/downloading.rs`, `crates/opium-ffi/src/lib.rs`,
 `android/app/src/main/java/io/github/honeyslatt/opium/data/SoundCloudWeb.kt`,
 `android/app/src/main/java/io/github/honeyslatt/opium/playback/AppleSource.kt`, `docs/specs`
 
@@ -38,12 +39,12 @@ costs a real person their account. What may be done with protected songs is in [
   script. Refused: MusicKit, which plays through Apple's own renderer and hands Opium no sound to play.
 - **When Apple moves its developer token, the error names the step that broke** (`crates/apple-music/src/auth.rs`), so that a report
   says what to fix.
-- **At most one licence a second**, for every caller of both apps, live stations included: the pace is held in one place,
+- **At most one licence a second** (owner), for every caller of both apps, live stations included: the pace is held in one place,
   `last_licence`, and nothing asks for a licence around it. Ten licences in a second is what no browser does, and how
   Apple answers is not known.
-- **On the computer, a song that the pointer only rests on asks for no licence**: it is read as far as it can be without one, and asks once it is
+- **On the computer, a song that the pointer only rests on asks for no licence** (owner): it is read as far as it can be without one, and asks once it is
   played (`Request::Play`). Checked by `a_song_only_pointed_at_asks_apple_for_no_licence`.
-- **On the computer, a fetch that a newer one of its kind replaces is called off**: the song to play by the next song to play, the song lined up by the
+- **On the computer, a fetch that a newer one of its kind replaces is called off** (owner): the song to play by the next song to play, the song lined up by the
   next one lined up, never one by the other. A song lined up can become the one to play without being asked for again.
   Checked by `quick_skips_play_the_last_song_with_one_licence`.
 

@@ -95,8 +95,8 @@ What each page of rules holds is not repeated here.
 
 ## Stop and ask
 
-Before a decision that no rule covers, a request against the roadmap, a rule marked `(owner)` or an ADR still in force, a wrong plan, a
-growing milestone, a large rewrite, or a check that needs the owner's accounts, phone, speakers or window: give the options, plain
+Before a decision that no rule covers, a request against the roadmap, a rule marked `(owner)` or an ADR still in force, a plan or a roadmap that
+experience contradicts, a growing milestone, a large rewrite, or a check that needs the owner's accounts, phone, speakers or window: give the options, plain
 trade-offs and a long-term recommendation, one decision at a time.
 
 One agent at a time edits the PLAN, the architecture, `Cargo.toml`, `Cargo.lock` and `flake.nix`.

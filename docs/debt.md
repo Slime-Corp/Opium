@@ -324,6 +324,7 @@ number there (L1, S2, W3…), and their failing tests are kept beside it.
   With the guest's trust.
 - **The phone cannot forget a device**, and shows a paired one only while it is connected: a computer lost is
   forgotten on another computer, which tells the phone. With the port, at Stage 5.
+- **Never checked by hand**: forgetting a device between real ones; signing out of Navidrome.
 - **Left by *Connect's versions***: a device forgotten, paired again, then forgotten in a build from before
   the marks stays paired elsewhere; a song borrowed from a device just forgotten goes on to its end;
   an older connection, already replaced, to a device then forgotten stays open up to 45 s, unheard.

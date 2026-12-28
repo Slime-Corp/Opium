@@ -24,8 +24,9 @@ PAGE_WORDS = 1000
 CITED = re.compile(r"`([^`]+)`")
 # A path of this repository: words joined by `/`, `*` standing for one of them.
 PATH = re.compile(r"[\w.@*-]+(/[\w.@*-]+)+")
-# A name that only code has: `snake_case`, `CamelCase`, `a::b`, each perhaps called, `f()`.
-NAME = re.compile(r"(?=.*(?:_|::|[a-z][A-Z]))(?:\w+::)*(\w+)(?:\(\))?")
+# A name that only code has: `snake_case`, `a::b`, `Capital`, each perhaps called, `f()`; and a source file's own.
+NAME = re.compile(r"(?=.*(?:_|::|[A-Z]))\w+(?:::\w+)*(?:\(\))?")
+SOURCE = re.compile(r"[\w-]+\.(?:rs|kt|py|sh)")
 
 
 def tracked(root):
@@ -57,7 +58,7 @@ def concerning(root, asked):
     return [
         page.relative_to(root).as_posix()
         for page in pages(root)
-        if any(within(asked, path) or within(path, asked) for path in concerned(page.read_text(encoding="utf-8")))
+        if asked == "." or any(within(asked, path) or within(path, asked) for path in concerned(page.read_text(encoding="utf-8")))
     ]
 
 
@@ -71,11 +72,13 @@ def problems_of(text, files, words):
         found.append("it has no paragraph `Concerns:` that names files between backticks")
     in_force = text.split("\n## Not built yet\n")[0]
     for cited in sorted({*paths, *CITED.findall(in_force)}):
-        name = NAME.fullmatch(cited)
         if cited in paths or PATH.fullmatch(cited):
             if not any(within(file, cited) for file in files):
                 found.append(f"it cites `{cited}`, which does not exist")
-        elif name and name.group(1) not in words:
+        elif SOURCE.fullmatch(cited):
+            if not any(file.endswith(f"/{cited}") for file in files):
+                found.append(f"it cites `{cited}`, which does not exist")
+        elif NAME.fullmatch(cited) and not words.issuperset(re.findall(r"\w+", cited)):
             found.append(f"it cites `{cited}`, which no file names any more")
     count = len(re.sub(r"\]\([^)]*\)", "]", text).split())  # a link's address is not read
     if count > PAGE_WORDS:
@@ -107,14 +110,18 @@ def main(arguments):
         problems = check(ROOT)
         print("\n".join(problems) or "the pages of rules cite what exists", file=sys.stderr if problems else sys.stdout)
         return 1 if problems else 0
+    unknown = False
     for argument in arguments:
         path = Path(argument).resolve()
-        if not path.is_relative_to(ROOT) or not path.exists():
+        # A file just deleted still has its pages: they are found by its path.
+        found = concerning(ROOT, path.relative_to(ROOT).as_posix()) if path.is_relative_to(ROOT) else []
+        if found or path.is_relative_to(ROOT) and path.exists():
+            print(f"{argument}: {', '.join(found) or 'no page'}")
+        else:
             print(f"{argument}: not a file of this repository", file=sys.stderr)
-            return 2
-        found = concerning(ROOT, path.relative_to(ROOT).as_posix())
-        print(f"{argument}: {', '.join(found) or 'no page; the ADRs in force rule (docs/adr/README.md)'}")
-    return 0
+            unknown = True
+    print("On a topic that these pages do not hold, the ADRs in force rule: docs/adr/README.md lists them.")
+    return 2 if unknown else 0
 
 
 if __name__ == "__main__":
