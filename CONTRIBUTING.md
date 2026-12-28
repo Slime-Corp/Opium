@@ -107,6 +107,7 @@ since the copy is paired again: forget it again
 
 ```sh
 scripts/check.sh            # every check of the definition of done; what CI runs
+scripts/check.sh --fast     # before each commit: the same without the slow steps
 scripts/check.sh android    # inside `nix develop .#android`: the phone, core, Kotlin and APK
 scripts/check.sh docs       # the documents only: sizes, ADRs' index, changelog, links, in seconds
 ```
@@ -114,6 +115,10 @@ scripts/check.sh docs       # the documents only: sizes, ADRs' index, changelog,
 - `scripts/check.sh` runs, in order: the documents' part below, formatting, clippy with warnings as
   errors, the build and the tests, and the code documentation with warnings as errors. Its head
   says what it checks and what it does not.
+- `scripts/check.sh --fast` runs the documents' part, formatting, clippy, the check that no app is built
+  with the fake services, and the measuring scripts' tests. It leaves out the tests, the code
+  documentation and the phone's part and says so. Test the crates you changed beside
+  it; it never says that the work is done.
 - `scripts/check.sh docs` checks the documents alone. It fails when `AGENTS.md` passes 1,500 words
   or `docs/PLAN.md` 2,000 (`wc -w`): every agent reads both at every session, so their size is
   paid each time. Then it checks that the ADRs' index matches the ADRs and that none in force is amended by

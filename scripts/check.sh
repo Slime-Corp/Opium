@@ -15,6 +15,9 @@
 # every session, the ADRs' index and statuses, the changelog's fragments, and the links between the
 # Markdown files. The default part runs it first.
 #
+# `scripts/check.sh --fast` is for each commit: the default part without its slow steps, which it names at
+# its end. It never says that the work is done.
+#
 # No test needs the network, PipeWire, a display, the user's session bus, a sign-in or a Widevine
 # CDM: the tests of the one instance start a bus of their own (dbus-run-session, from the shell).
 # What needs them is checked by hand (CONTRIBUTING.md, "Running Opium without touching the owner's
@@ -31,9 +34,9 @@ step() { printf '\n==> %s\n' "$*"; }
 
 part=${1:-desktop}
 case "$part" in
-    desktop | android | docs) ;;
+    desktop | android | docs | --fast) ;;
     *)
-        echo "usage: scripts/check.sh [desktop|android|docs]" >&2
+        echo "usage: scripts/check.sh [desktop|android|docs|--fast]" >&2
         exit 2
         ;;
 esac
@@ -92,6 +95,16 @@ if [ "$part" = android ]; then
     exit 0
 fi
 
+# Whether to run the step named, which `--fast` leaves out and says so at its end.
+skipped=()
+slow() {
+    if [ "$part" = --fast ]; then
+        skipped+=("$1")
+        return 1
+    fi
+    step "$1"
+}
+
 check_documents
 
 step "format"
@@ -113,8 +126,9 @@ for app in app-desktop opium-ffi; do
     fi
 done
 
-step "build and tests"
-cargo test --workspace --locked
+if slow "build and tests"; then
+    cargo test --workspace --locked
+fi
 
 # frames.py judges which runs' figures stand (a scroll that stopped short is left out), load.py which
 # ones other programs disturbed, startup.py reads the compositors' event streams.
@@ -123,7 +137,14 @@ for tests in frames load startup; do
     python3 -I "scripts/measure/test_$tests.py"
 done
 
-step "documentation"
-RUSTDOCFLAGS="-D warnings" cargo doc --workspace --no-deps --locked
+if slow "documentation"; then
+    RUSTDOCFLAGS="-D warnings" cargo doc --workspace --no-deps --locked
+fi
+
+if [ "$part" = --fast ]; then
+    step "the quick checks passed. Skipped: $(printf '%s, ' "${skipped[@]}")the phone's part."
+    echo "Test the crates you changed (cargo test -p <crate>); scripts/check.sh says whether the work is done."
+    exit 0
+fi
 
 step "all checks passed"
