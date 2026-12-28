@@ -67,7 +67,7 @@ while recording goes to the owner: kept, fixed, or listed there.
 ## Validation and reconsideration
 
 The app was broken on purpose, one behaviour at a time, and each break was seen by a scenario
-([the list](../measurements.md#what-the-scenarios-notice-parity-tests-2026-12-25)); what they cover, and what
+([the list](https://github.com/Slime-Corp/Opium/blob/0ea8f0ca873936fd328172493d70a19214e44600/docs/measurements.md#what-the-scenarios-notice-parity-tests-2026-12-25)); what they cover, and what
 they leave out, is in [the parity tests](../parity.md). A scenario that the new layer can only pass by
 copying the old one's internals is badly written: it is changed, and the reason noted there. If the real
 services move away from the fakes, the fakes follow what the clients then expect.

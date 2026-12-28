@@ -6,7 +6,8 @@ items go to the known debt, [`../debt.md`](../debt.md).
 
 A field watch is filed here too, as `YYYY-MM-DD-field-watch.md`: what moved in the platforms, the
 services, the rivals, the hardware and the dependencies, each finding with its source; its ideas go
-to the PLAN's *Ideas* ([ADR-0056](../adr/0056-the-field-watched-every-two-months.md)).
+to the PLAN's *Ideas* ([ADR-0056](../adr/0056-the-field-watched-every-two-months.md)). A stage ends with
+an audit; a release follows one.
 
 | Audit | Scope |
 |---|---|

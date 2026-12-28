@@ -167,14 +167,14 @@ Put to the owner one at a time on 2026-11-16, each decided the same day:
 1. **Formats and Connect's versions (A1 to A3)**: in a milestone of their own while Opium waits for
    uwui, rather than at Stage 7 or Stage 2
    ([ADR-0048](../adr/0048-formats-and-connects-versions-before-the-port.md)). Its conventions, in
-   the [milestone](../history.md#the-files-formats-and-versions-done-on-2026-12-24), now in
+   the [milestone](https://github.com/Slime-Corp/Opium/blob/0ea8f0ca873936fd328172493d70a19214e44600/docs/history.md#the-files-formats-and-versions-done-on-2026-12-24), now in
    [ADR-0051](../adr/0051-what-opium-builds-while-it-waits-for-uwui.md): each file carries its
    version; an older build refuses a newer profile and writes nothing; caches of another version rebuilt; the two messages
    reported by the core only until uwui.
 2. **The desktop's id (A4)**: `io.github.honeyslatt.Opium`, from Stage 2
    ([ADR-0049](../adr/0049-the-apps-names-and-its-desktop-id.md)).
 3. **Errors and the log (A5, A6)**: a milestone during the wait, after the formats, on `tracing`
-   ([the milestone](../history.md#errors-and-the-log-done-on-2026-12-25)).
+   ([the milestone](https://github.com/Slime-Corp/Opium/blob/0ea8f0ca873936fd328172493d70a19214e44600/docs/history.md#errors-and-the-log-done-on-2026-12-25)).
 4. **Contributions (A7)**: GitHub's terms alone, no DCO nor agreement
    ([ADR-0050](../adr/0050-contributions-under-githubs-terms-alone.md)); `SECURITY.md` and the
    templates for issues and pull requests now, the code of conduct and SPDX headers at Stage 2. A8
@@ -184,6 +184,6 @@ Put to the owner one at a time on 2026-11-16, each decided the same day:
 6. **The scenarios**: all six, in the [ROADMAP](../ROADMAP.md#architecture-and-stability-scenarios).
 7. **`AGENTS.md`**: aligned with the method's template, the lines that repeat the owner's global
    rules dropped to stay under 1,500 words; done by the PLAN's
-   [documentation milestone](../history.md#documentation-under-the-methods-new-rules-done-on-2026-12-24), which also
+   [documentation milestone](https://github.com/Slime-Corp/Opium/blob/0ea8f0ca873936fd328172493d70a19214e44600/docs/history.md#documentation-under-the-methods-new-rules-done-on-2026-12-24), which also
    brings the method's rules of 2026-11-16 on documents: one ADR per topic, the generated index, the
    changelog's fragments.

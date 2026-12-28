@@ -13,10 +13,11 @@ number there (L1, S2, W3…), and their failing tests are kept beside it.
   go for the frame times; and whether the window draws there through OpenGL, as before, or through
   Vulkan, as it did in a headless Yuna on 2026-12-24, is to be read then.
 - **The code's comments name superseded ADRs** (ADR-0014, ADR-0017, ADR-0044…): the milestone that
-  gave each topic one ADR changed no code. Each opens on the one in force, by its status; a change
-  that touches such a comment names that one.
-
-- **Left by *Errors and the log*** ([its review](history.md#errors-and-the-log-done-on-2026-12-25)):
+  gave each topic one ADR changed no code. Each opens on the one in force, by its status. Two tests' comments
+  quote rules that `AGENTS.md` held until 2026-12-28 (`crates/desktop/src/backend/tests.rs`,
+  `crates/downloads/src/store.rs`). A change that touches such a comment names the page of
+  [rules](rules/README.md), or the ADR where the topic has none.
+- **Left by *Errors and the log*** ([its review](https://github.com/Slime-Corp/Opium/blob/0ea8f0ca873936fd328172493d70a19214e44600/docs/history.md#errors-and-the-log-done-on-2026-12-25)):
   - a panic goes to standard error alone, so nowhere on the phone: for the crash report, an idea in the
     [PLAN](PLAN.md#ideas);
   - the kinds "subscription needed", "not in the user's country" and "refused" were seen on fakes only,
@@ -34,13 +35,13 @@ number there (L1, S2, W3…), and their failing tests are kept beside it.
     what else it catches and drops (`runCatching`, in `data/` and `playback/`) stays unsaid.
 
 - **CI compiles clippy and rustfmt at every run**, 9 to 10 minutes of the warm `check` job's
-  [19, for a budget of 20](measurements.md#rust-199-against-1100-rust-1100-2026-12-24): nixpkgs'
+  [19, for a budget of 20](https://github.com/Slime-Corp/Opium/blob/0ea8f0ca873936fd328172493d70a19214e44600/docs/measurements.md#rust-199-against-1100-rust-1100-2026-12-24): nixpkgs'
   binary cache has them
   for its default Rust only, still 1.99 in `nixos-unstable` on 2026-12-24 (`master` has 1.100). To
   do once `nixos-unstable` has it: move the lock again
   ([how](../CONTRIBUTING.md#environment)).
 
-- **Left by *Final sign-outs*** ([its review](history.md#final-sign-outs-done-on-2026-12-24)):
+- **Left by *Final sign-outs*** ([its review](https://github.com/Slime-Corp/Opium/blob/0ea8f0ca873936fd328172493d70a19214e44600/docs/history.md#final-sign-outs-done-on-2026-12-24)):
   - a lend to the phone under way at a desktop sign-out streams the song to its end;
   - a click's Apple licence waits its turn behind the downloads' and the phone's borrowing, a
     second for each ahead of it (ADR-0052 promised a second at most); not measured;
@@ -210,7 +211,7 @@ number there (L1, S2, W3…), and their failing tests are kept beside it.
   [`deny.toml`](audits/2026-11-10-stage-1/dependencies/deny.toml)); six unmaintained crates, three of
   them under zbus 5; two TLS providers in both apps, a third on the desktop; the phone's build
   compiling UniFFI's generator, which [ADR-0075](adr/0075-the-android-app.md)
-  names (moving it out needs an ADR).
+  names (moving it out is the owner's decision).
 - **Licences shipped**: no list of third-party licences, the Material icons of Android Auto's
   buttons, the logos' CC0 and Apache-2.0 and UniFFI's bindings among them
   ([licence audit](audits/2026-11-05-licence.md)); neither package ships Opium's own GPL text; the
@@ -271,7 +272,7 @@ number there (L1, S2, W3…), and their failing tests are kept beside it.
 - **A protected download plays under any account of its service**: the subscription is confirmed by
   service, so songs one account downloaded play again under another account signed in later. The
   owner decided on 2026-11-11 to tie each protected download to its account (`Expired` under
-  another, never deleted), with an ADR superseding ADR-0080 when it is built.
+  another, never deleted): [the rule](rules/drm.md#not-built-yet).
 - **The examples** (`am`, `sc`, `spike`, `am_cost`, `cdm_cost`) still take an empty
   `XDG_CONFIG_HOME` for a relative folder, where the apps no longer do (W8).
 - **Gradle's verification file** lists what `assembleRelease` and `testDebugUnitTest` resolve;
@@ -327,7 +328,7 @@ number there (L1, S2, W3…), and their failing tests are kept beside it.
   the marks stays paired elsewhere; a song borrowed from a device just forgotten goes on to its end;
   an older connection, already replaced, to a device then forgotten stays open up to 45 s, unheard.
 - **The shared state's digests are computed twice at each meeting**, under the lock the window's thread
-  takes too: [167 ms each](measurements.md#the-digests-over-sorted-keys-connects-versions-2026-12-24) at
+  takes too: [167 ms each](https://github.com/Slime-Corp/Opium/blob/0ea8f0ca873936fd328172493d70a19214e44600/docs/measurements.md#the-digests-over-sorted-keys-connects-versions-2026-12-24) at
   100,000 songs.
 - **A device of a kind this build does not know** is shown as a computer, and may be asked for a song it
   does not lend.

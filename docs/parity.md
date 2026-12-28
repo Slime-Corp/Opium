@@ -33,7 +33,7 @@ cargo test -p desktop --test parity signing               # one file's
 
 ## At the port
 
-1. Write `app.rs` again over the new layer, words and all, and touch no scenario but those an ADR changes,
+1. Write `app.rs` again over the new layer, words and all, and touch no scenario but those a rule changes,
    [listed below](#what-the-new-layer-must-do-better).
 2. A scenario that fails is a behaviour lost: the new layer changes, not the scenario.
 3. A scenario that only the old layer's insides could pass is badly written: change it, and say why here.

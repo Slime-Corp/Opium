@@ -1,8 +1,9 @@
 # Measurements
 
 What the benchmarks and the measurements by hand found, against the budgets of the quality bar in
-[`ROADMAP.md`](ROADMAP.md#quality-bar). One section per milestone or machine, newest first. A
-section names the machine, the build, the command, and the figures with their spread.
+[`ROADMAP.md`](ROADMAP.md#quality-bar), which gives the latest figure of each. Only what is still compared
+with, or cited, stays here: a comparison made for one milestone goes once the milestone is closed, and Git keeps
+it. One section per machine or subject, newest first but for the last. A section names the machine, the build, the command, and the figures with their spread.
 
 Unless a section says otherwise, the builds measured are release builds (`nix build` or
 `cargo build --release -p app-desktop` on the desktop, `gradle assembleRelease` on the phone), and
@@ -10,172 +11,6 @@ the desktop runs on a [throwaway profile](../CONTRIBUTING.md#a-throwaway-profile
 cited live in [`scripts/measure/`](../scripts/measure/), each described at its head
 ([CONTRIBUTING.md](../CONTRIBUTING.md#measuring)), but `weston.sh`, the headless Weston of the
 figures before 2026-12-24, removed for [Yuna](../CONTRIBUTING.md#a-headless-compositor).
-
-## What the scenarios notice, *Parity tests* (2026-12-25)
-
-A test that cannot fail records nothing. So the app was broken on purpose, one behaviour at a time, and
-[the parity tests](parity.md) run on each break. Each is seen by a scenario at least; "computer" and "phone" say
-whose list. The breaks were not kept.
-
-| Broken on purpose | Seen by |
-|---|---|
-| A sign-out leaves what was under way free to write | 6 scenarios, computer and phone |
-| A sign-out leaves the lists shown | 4, computer |
-| A sign-out leaves the sign-in on the disk | 2, computer |
-| The kept library is not shown before the services answer | 4, computer |
-| An empty answer empties the library | 1, computer |
-| A library read in part is kept as whole | 1, computer |
-| A song only pointed at asks for its licence | 1, computer |
-| Songs skipped go on being fetched | 1, computer |
-| A song asked for while its service connects is not waited for | 1, computer |
-| A song that left Apple's catalogue is not played from the library, at once or once pointed at (2 breaks) | 1, computer |
-| A service turned off while it connects is connected all the same | 1, computer |
-| Renewed SoundCloud tokens are not kept (2 breaks) | 1, computer; 1, phone |
-| A download removed while it comes goes on | 1, computer |
-| A sign-out leaves its songs waiting to download | 1, computer |
-| A subscription that ends leaves its downloads playable | 2, computer |
-| A download that fails is said to be gone | 3, computer and phone |
-| A search says nothing of the services that answered | 3, computer |
-| A search in one service asks them all | 1, computer |
-| A service turned off is still used | 1, phone |
-| The newest songs come in another order | 1, phone |
-| Opium's own playlists are read empty | 1, phone |
-| The kept lists are never read | 1, phone |
-| The uploader's own file is never offered | 1, phone |
-| After a sign-out, one thing under way comes back: a list (6 breaks), a search, a song, the account, the subscription, a sign-in | 1 each, computer |
-| A sign-out leaves one thing on the disk: a sign-in browser's profile (2 breaks), SoundCloud's bot-guard cookie, the albums and the artists | 1 each, computer |
-| Signed in to Apple Music as someone else, the former library shows | 1, computer |
-| A song waiting for a service signed out of, or turned off, waits for ever (2 breaks) | 1, computer |
-| A library still comes once its service is turned off | 1, computer |
-| The song lined up next calls off the one to play, or never comes once played (2 breaks) | 2, computer |
-| A song removed while its service connects downloads; one waiting so stays after a sign-out (2 breaks) | 1 each, computer |
-| Closing the window cuts what was asked before | 1, computer |
-| An album doesn't open | 1, phone |
-
-Those from "After a sign-out, one thing" on come from the closing review, which found that no scenario saw them; each was
-run three times and seen three times. Six of the first ones went unseen too, until one scenario was added and five made
-stricter.
-
-One break stays unseen, alone: a library that comes in spite of the sign-out's fence, as the sign-out also stops its
-loading. With both gone, several scenarios see it.
-
-**What they add to `cargo test`**: 2.1 s for the computer's 64 scenarios and 0.6 s for the phone's 27, on the machine
-[below](#rust-199-against-1100-rust-1100-2026-12-24), once built. **Disturbed**: other projects were being built, a load
-of 27 to 73. Repeated for 80 s under that load, two of each suite at once: 52 runs of the computer's and 202 of the
-phone's, none failed.
-
-In CI, `scripts/check.sh` took 1,337 s with them and 1,310 s before (`247e2ec`), one run each: a difference that two
-runs of the same code can have.
-
-## The log, *Errors and the log* (2026-12-25)
-
-What the milestone had to leave no worse: the wake-ups at rest and the start-up. Release builds of `e6f0cbc`
-(before) and of the milestone's code (after), on the machine
-[below](#rust-199-against-1100-rust-1100-2026-12-24); `library.py`'s 8,500 songs, nothing signed in, no CDM, in a
-headless Yuna (`agent-headless --gpu --output 2560x1440@240,1`); the two builds in turn, on one profile.
-
-**Disturbed**: other projects were being built, 13 to 16 cores busy, a load of 48 to 120. The figures compare the two
-builds under one load; they are no baseline.
-
-| Measure | Before | After |
-|---|---|---|
-| At rest, wake-ups a second, `rest.sh`, two runs of 60 s | 26.9 and 28.9 | 28.3 and 27.3 |
-| At rest, processor | 0.20 and 0.18 % | 0.18 and 0.20 % |
-| Highest resident memory | 220 MiB | 219 to 220 MiB |
-| Start to the first saved frame, `startup.py`, medians of 3 times 7 runs | 258, 320 and 401 ms | 238, 286 and 347 ms |
-| Instructions of the program, that start, `perf stat -e instructions:u`, 6 runs | median 1.76 billion (1.43 to 1.92) | median 1.80 billion (1.68 to 1.92) |
-
-Neither is shown worse: each difference is within the runs' own spread. The log adds no thread.
-
-**One line** costs the thread that says it 9 µs, 17 µs at the 99th percentile (20,000 lines in a row, the secrets
-taken out and the file written). The longest took 56 ms, on that loaded machine. Not measured: the phone.
-
-## The digests over sorted keys, *Connect's versions* (2026-12-24)
-
-What comparing the shared state costs once a digest no longer depends on the order of an object's keys.
-A program of its own, release build, over 100,000 songs in one playlist shaped as Opium's are; on the
-machine [below](#rust-199-against-1100-rust-1100-2026-12-24), other projects using 4 to 5 of its 16 threads.
-Three runs of three rounds each; the median and the spread.
-
-| Way | Time |
-|---|---|
-| Before: the JSON as written | 109 ms, 104 to 113 |
-| Each song's keys sorted through a `serde_json::Value` | 411 ms, 375 to 424 |
-| **Kept**: the fields hashed as they are written, their hashes sorted (`synced::digest`) | 167 ms, 149 to 175 |
-
-A device computes them twice when it connects to another: to say them, then to compare them. The program was not kept.
-
-## Every file's version read at start, *The files' formats and versions* (2026-12-24)
-
-What the milestone had to leave no worse: the start up to the first useful frame. Release builds of
-`bea103e` (before) and `1add0bf` (after), on the machine [below](#rust-199-against-1100-rust-1100-2026-12-24);
-`library.py`'s 8,500 songs, read from the index the runs before left; nothing signed in, no network, no CDM, in a
-headless Yuna (`agent-headless --gpu --output 2560x1440@240,1`); the two builds in turn, each on a profile of its own.
-
-**Disturbed**: other projects were being built, 9 to 16 cores busy during the runs. The times compare the two
-builds under one load; they are no baseline. Instructions, which that load hardly moves, compare them better.
-
-| Measure | Before | After |
-|---|---|---|
-| Start to the first useful frame, `frames.py … start`, 6 runs each | median 301 ms (178 to 708) | median 263 ms (198 to 492) |
-| Instructions of the program in the whole scenario, start and 3 s at rest, `perf stat -e instructions:u`, 5 runs each | median 2.912 billion (2.889 to 2.921) | median 2.954 billion (2.924 to 3.014) |
-| Highest resident memory, median | 219 MiB | 223 MiB |
-
-No start is shown slower. The work grows by 1.4 %: the versions, and the day each file joined the library, now read
-from a file of its own. Not measured: a service's lists, read again once by the first start after the update, as
-nothing was signed in; the phone's start.
-
-**A library of 100,000 songs**, all in one playlist and all downloaded: files of 3, 78 and 83 MB, release builds.
-*After* is the build with [ADR-0088](adr/0088-what-an-older-opium-keeps-and-going-back-to-it.md)'s fixes. **Disturbed**
-as above, at a load of 16 to 25: the least of 10 runs before, of 5 after, which two sittings gave.
-
-| Measure | Before | After |
-|---|---|---|
-| Shared state opened, on the app's start | 19 ms | 25 ms |
-| Its playlists loaded, off the window's thread | 375 ms | 444 ms |
-| A song played, on the window's thread | 3.3 ms | 4.3 ms |
-| Digest of the whole / one playlist read | 87 / 62 ms | 97 / 91 ms |
-| Memory of the shared state alone | 217 MB | 236 MB |
-| Downloads opened; highest memory | 278 ms; 174 MB | 329 ms; 182 MB |
-
-This is what keeping the unknown costs: each row is read in a way that sets aside the fields it does not know. The
-saves are lost in the disk's noise.
-
-## Rust 1.99 against 1.100, *Rust 1.100* (2026-12-24)
-
-What the update had to leave no worse: start-up, rest and the program's size. **A new machine**: AMD
-Ryzen 7 7800X3D, AMD Radeon RX 9070 XT, 32 GB, Mesa 26.3.2, Linux 7.3.9. The desktop's figures
-below were taken on the one before it (Ryzen 7 5800X, Navi 21): these and those are no before and
-after.
-
-Release builds of the same sources (`80c6079`): by Rust 1.99.0 and the nixpkgs locked until then, by
-Rust 1.100.0 and the new one, so that the whole update is compared, not the compiler alone. Library:
-`library.py`'s 8,500 songs. Nothing signed in, no network, no CDM, in a headless Yuna
-(`agent-headless --gpu --output 2560x1440@240,1`).
-
-**Disturbed**: other projects were being built meanwhile (load average 8 to 10 at the start of each
-measure, 22 at the end of the start-ups). The builds were alternated, or sampled side by side, so
-that both met the same load. The figures show no loss; they do not serve as a baseline.
-
-| Measure | Rust 1.99.0 | Rust 1.100.0 |
-|---|---|---|
-| Warm start to the first frame saved, `startup.py`, 3 times 5 runs each | median 235 ms (136 to 1,437) | median 257 ms (128 to 1,828) |
-| At rest, `sample.py`, 30 s after 15 s to settle, twice: wake-ups a second | 26.9, 30.2 | 23.9, 24.8 |
-| CPU at rest | 0.17, 0.13 % | 0.13, 0.13 % |
-| Resident memory at rest | 210, 217 MiB | 211, 217 MiB |
-| `target/release/opium` | 77,058,256 bytes | 76,782,272 bytes |
-
-The start-ups' medians differ by less than the runs of one build among themselves: no difference is
-shown. Not measured: the sound's path while playing, which needs the owner's speakers, the frames on
-the owner's display, and the phone.
-
-**CI**, commit `00d8898` (run `51526580470`), cold, its caches' keys new: `check` 23 min 13 s, of
-which 9 min 20 s until the shell is ready, clippy and rustfmt being compiled
-([debt](debt.md#not-waiting-for-a-stage)); `android` 14 min 48 s.
-Then at `ceb2ae3` (run `51533803932`): `check` warm, 18 min 40 s, of which the disk freed in
-3 min 19 s, clippy and rustfmt compiled in 9 min 42 s and `scripts/check.sh` itself 4 min 6 s;
-`android` cold again, `android/build-core.sh` being in its cache's key, 18 min 27 s. The warm `check`
-holds the [quality bar's](ROADMAP.md#quality-bar) 20 minutes by little; `android` was not run warm.
 
 ## CI's `android` job with the Kotlin and the APK, *Kotlin's CI* (2026-11-18)
 
@@ -195,7 +30,7 @@ job run again, its cache hit. The Nix store and Gradle's cache start empty at ea
   same run took 6 min 55 s, so the warm run is 12 min 23 s, under the
   [quality bar's](ROADMAP.md#quality-bar) 20 minutes. A cold run has no budget.
 - **Before.** The job ran clippy alone: 4 min 41 s warm on 2026-11-16 (run `43908169478`), 9 min
-  19 s cold on 2026-11-07 ([below](#the-android-shell-and-cis-android-job-m15-2026-11-07)). A warm
+  19 s cold on 2026-11-07 ([below](https://github.com/Slime-Corp/Opium/blob/0ea8f0ca873936fd328172493d70a19214e44600/docs/measurements.md#the-android-shell-and-cis-android-job-m15-2026-11-07)). A warm
   push now takes about 12 minutes of runner time for this job instead of 5.
 - **Why a warm run still builds.** The checkout gives the workspace's sources new times, so Cargo
   builds the workspace's own crates again over the cached dependencies. The release build, thin LTO
@@ -218,134 +53,6 @@ job run again, its cache hit. The Nix store and Gradle's cache start empty at ea
 - **On the owner's desktop** (16 cores), `GRADLE_USER_HOME=<empty folder> nix develop .#android -c
   scripts/check.sh android`, its core already built: 2 min 2 s, one run. The machine's load was not
   checked; another session's builds may have run beside it.
-
-## The audit's fixes, M1.15 (2026-11-11)
-
-What M1.15 had to leave no worse: rest and the window's frames. Same machine as
-[M1.8](#the-stage-audit-m18-2026-11-10); builds at `114fc3f` (M1.15) and `28a1c13` (before it),
-`WIDEVINE_CDM=/nonexistent`, nothing signed in or paired, `library.py`'s 8,500 songs.
-
-**At rest**, `scripts/measure/rest.sh` in a headless Weston (2560x1440 at 240 Hz), offline (the
-runs under `agent-headless`, which gives no network), 30 s to settle then 60 s sampled:
-
-| Build | Runs | Wake-ups a second | CPU | Resident memory |
-|---|---|---|---|---|
-| M1.15 (`114fc3f`) | 3 | 26.38, 27.23, 23.20 | 0.12–0.18 % | 216 to 238 MiB |
-| Before M1.15 (`28a1c13`) | 7 | 24.5 to 30.1 (one run, the first on a new profile, 33.9 at 8.1 % CPU: the scan) | 0.23–0.32 % | 216 to 239 MiB |
-
-The memory is above M1.8's 202 to 208 MiB for both builds alike: the conditions differ, not the
-code. Wake-ups as M1.8's offline runs (27.25 to 33.04).
-
-**A regression found and fixed on the way.** An earlier build of M1.15 (`2e5cdef`) drew the window
-about 25 to 57 times a second at rest in 12 of 40 runs (eight instances at once, each on its own
-profile, the window's thread counted from 10 to 40 s), where the build before M1.15 did in none of
-40: the start's connects, made apart since W7 (`a28d0ee`, 6 of 40), could answer in another order,
-and Home then stayed loading for ever. Fixed by `114fc3f`: none in 80 runs.
-
-**The files while the services connect** (W7), a throwaway profile with three silent files under
-`agent-headless`, `HTTPS_PROXY` and `HTTP_PROXY` at a local listener that accepts and never answers,
-Apple Music and SoundCloud signed in with made-up tokens, the measuring mode's `start`: from the
-process's start to the files' index written, before the fix (`7b9d019`) 10,590, 10,392 and 10,398 ms
-(the 10 s connect timeout), after it (`a28d0ee`) 584, 368 and 373 ms.
-
-**Warm start**, `scripts/measure/startup.py` in the same Weston, 10 runs each, to the first frame
-saved: median 524.5 ms with M1.15, 719.0 ms before it. The cause is not established: with nothing
-signed in, neither build waited on a service, and the figure includes encoding the frame saved.
-
-**Writing a file whole**, 300 files of 60,000 bytes on the same disk, Opium's `write_whole`: 1.33 to
-1.41 ms a file with the flush kept files need, 0.05 to 0.06 ms without it (`Mode::Cache`, which the
-caches use since `54dbe57`).
-
-**The window's frames**, `scripts/measure/frames.py` on the owner's 4K display at 240 Hz, as
-[M1.14](#the-figures-to-beat-on-uwui-m114-2026-11-07) ran them, the load average 1.5, one run of
-each (a `start` first, dropped):
-
-| Measure | M1.15 | M1.8 |
-|---|---|---|
-| Start to the first useful frame | 163.7 ms (one run: it shows nothing alone; the warm start above, ten runs of each build in the same Weston, is the comparison) | median 156.0 ms (10 runs) |
-| `scroll-songs`: intervals, over 6.25 ms, over 8.33 ms | 26,476, 2, 0; median 4.165 ms, p99 4.387, max 6.778 | 26,476, 0, 0 |
-| `scroll-songs`: CPU a frame, median / p99 / max | 0.61 / 0.86 / 1.88 ms | |
-| Highest resident memory scrolling Songs | 239.5 MiB | 245.7 MiB |
-
-The run scrolled the whole list, as `frames.py`'s new check (W12) found. The budget, 99.9 % of
-refreshes on time and none more than one refresh late, is met; the Albums grid was not run again.
-
-## The stage audit, M1.8 (2026-11-10)
-
-The quality bar measured again at `46e7a5a` ([audit](audits/2026-11-10-stage-1.md)). Machine and
-software as [M1.14](#the-desktop-window-under-egui): Ryzen 7 5800X, RX 6800-class GPU at power level
-`high`, Mesa 26.2.6, Linux 7.3.1. Library: `scripts/measure/library.py`'s 8,500 songs. Nothing
-played, nothing paired, no service signed in, the session bus pointed nowhere.
-
-**At rest**, `scripts/measure/rest.sh` in a headless Weston (2560x1440 at 240 Hz), 30 s to settle
-then 60 s sampled, the load average 6 to 27 (other work on the machine):
-
-| Condition | Runs | Wake-ups a second | CPU | By thread |
-|---|---|---|---|---|
-| Offline (`unshare --user --map-current-user --net`) | 3 | 27.25, 30.30, 33.04 | 0.60–0.82 % | `connect` 22.9–28.8, in bursts of 645 to 797 every 21 to 25 s; `blocking-1` 2.0; `theme-watch` 1.0; `player` 1.0; `mDNS_daemon` 0.2 |
-| Online | 2 | 7.50, 7.35 | 0.05–0.07 % | `connect` 3.0–3.2, in bursts of 44 to 70 every 24 s; the others as offline |
-
-Memory at rest in the same runs: VmRSS 202 to 208 MiB (RssAnon 92 to 98, RssFile 108 to 110), flat
-over 95 s.
-
-The script cuts the network, as [CONTRIBUTING](../CONTRIBUTING.md#measuring) says. The
-[baseline](#1-at-rest-cpu-time-and-wake-ups) was taken online, with one run offline (41.5 a second,
-its window covered): the online runs compare with the first, the offline ones with that run.
-Offline, `unshare` also takes the loopback down, which a real loss of network does not: the bursts'
-size may differ there.
-
-**GPU power at rest**, `scripts/measure/power-compare.sh` on the owner's desktop, the window on its
-1920x1080 display (the series below that was left out), 3 pairs of 30 s at 10 Hz, the load average
-0.5 to 1.0: 33 W median closed and open in every pair (means 32.7 to 33.0), so 0 W of Opium's; open,
-7.0 to 7.2 wake-ups a second, 0.067 % CPU.
-
-**The window's scenarios**, `scripts/measure/frames.py` as [M1.14](#the-desktop-window-under-egui)
-ran them, on the owner's 4K display at 240 Hz, scale 1.5, the window full screen at 1.65 pixels a
-point, the load average 0.2 to 3.6. Of the three runs of `scroll-songs`, one alone scrolled the
-whole library (441,064 points): one was left out (two frames begun and not drawn; it recorded
-853,559 points, twice the list), and one stopped after 7,066 points, though `frames.py`'s checks
-passed it, as they do not compare the distance scrolled with the list. Three more runs later the
-same day are not counted: the load average rose to 10 during them (1,274 intervals over 6.25 ms of
-49,345), one ran in a window of 3816x2082 (it scrolled the whole list), one stopped short at 411,933
-points, and one scrolled the whole list, with 1,232 of its 24,656 intervals over 6.25 ms.
-
-| Measure | Runs | Figure | M1.14 |
-|---|---|---|---|
-| Start to the first useful frame | 10 | median 156.0 ms, at most 160.2 | median 152.0 ms |
-| Resident memory at the first useful frame | 20 | 226 to 231 MiB | 199 to 232 MiB |
-| Highest resident memory: Songs scrolled / Albums grid / `animate` | 1 / 5 / 3 | 245.7 / 370.8 to 401.4 / 377.8 to 397.7 MiB | 235 to 249 / 365 to 395 / 376 to 391 MiB |
-
-| Phase | Intervals | Interval median / p99 / max | Late (over 6.25 ms / 8.33 ms) | CPU median / p99 / max |
-|---|---|---|---|---|
-| Scrolling Songs, the whole library, one run | 26,476 | 4.17 / 4.36 / 5.96 ms | 0 / 0 | 0.61 / 0.86 / 1.8 ms |
-| The Albums grid's first 3 s | 270 | 4.17 / 37.6 / 53.5 ms | 15 / 15 | 0.70 / 32.7 / 50.4 ms |
-| Scrolling the Albums grid to its end | 6,010 | 4.16 / 5.75 / 7.5 ms | 2 / 0 | 0.68 / 2.29 / 3.2 ms |
-| Moving between pages | 3,301 | 4.17 / 4.36 / 45.8 ms | 9 / 9 | 0.65 / 1.47 / 43.5 ms |
-| The queue drawer | 1,008 | 4.17 / 4.33 / 4.5 ms | 0 / 0 | 0.55 / 1.05 / 2.2 ms |
-| Now Playing | 1,255 | 4.17 / 4.33 / 4.5 ms | 0 / 0 | 0.47 / 0.93 / 1.9 ms |
-
-The 3 s at rest after the first useful frame: 19 of 1,089 intervals over 6.25 ms and 9 over 8.33 ms
-in `start`, against M1.14's 20 and 9 of 1,086. A first series the same day opened on the owner's
-other display, 1920x1080 at about 180 Hz, and was left out whole; its start, 139 to 151 ms, does not
-compare.
-
-**The phone**, `scripts/measure/phone.py 10 <out>` over adb, the owner's Pixel 10 on GrapheneOS
-(Android 17, build `CP3A.261005.005` as at [M1.14](#the-phone-under-compose), but its release
-`2026110801`, a system update since), the same release APK as M1.14 (installed 2026-11-07, compiled
-ahead of time), the owner's library, the Stock theme; nothing played. The script's checks before
-each step held throughout.
-
-| Measure | Figure | M1.14 |
-|---|---|---|
-| Cold start, `am start -W` TotalTime | median 590 ms, 575 to 857 (n=10) | median 543 ms |
-| Hot start | median 28 ms, 20 to 35 (n=10) | median 27.5 ms |
-| Memory 5 s after a cold start | 276.5 MiB PSS, 413 MiB RSS | 273 MiB PSS |
-| Memory after the scrolls and the tabs | 394 MiB PSS, 527 MiB RSS | 380 MiB PSS |
-| Scrolling Songs, 24 flings | 2,317 frames: 50th 5 ms, 90th 6, 99th 8; 3 janky; GPU 99th 2 ms | 1 janky |
-| Scrolling Albums, 24 flings | 3,462 frames: 50th 5 ms, 90th 5, 99th 7; 2 janky; GPU 99th 2 ms | none janky |
-| The four tabs in turn, 4 rounds | 699 frames: 50th 5 ms, 90th 6, 99th 20; 8 janky; GPU 99th 3 ms | 7 janky, 99th 19 |
-
-The app is the same build as M1.14's; the system is not, so the differences may be the system's.
 
 ## The figures to beat on uwui, M1.14 (2026-11-07)
 
@@ -481,49 +188,11 @@ on the phone.
 - Not measured: the time to the first useful frame (it needs a mark in the app, Stage 3's
   Macrobenchmark), animations within a page, the battery.
 
-## The Android shell and CI's `android` job, M1.5 (2026-11-07)
-
-**From an empty store, on the owner's desktop** (16 cores, a home connection; Google's
-archives came at 2 to 4 MB/s): `nix build --store <empty folder> --substituters
-https://cache.nixos.org/ .#devShells.x86_64-linux.android`, at `flake.lock`'s nixpkgs of
-2026-10-27. Built in 8 min 30 s, 11 GB of store. Six SDK archives were downloaded from Google and
-matched nixpkgs' hashes: the NDK r30, build-tools 36.1, platform 37.0 r02, platform-tools 37.0.1,
-CMake 4.1.2, command-line tools 16111833; a seventh, `sdk-tools-linux-4333796.zip`, came from
-cache.nixos.org. One run.
-
-**CI**, GitHub's `ubuntu-24.04`, [`ci.yml`](../.github/workflows/ci.yml) at commit `1737924`, run
-`42385634353`: cold, its caches' keys new, then warm, its jobs run again. The Nix store starts
-empty at each run: Google's SDK is downloaded each time, but for `sdk-tools`, from
-cache.nixos.org. Evaluating a shell for the cache's key takes 15 to 21 s.
-
-| Job | Run | Duration | Of which |
-|---|---|---|---|
-| `android` | Cold | 9 min 19 s | the disk freed in 2 min 23 s; `nix develop` and the check in 6 min 20 s; the cache saved in 6 s, 238 MB |
-| `android` | Warm | 6 min 4 s | the disk freed in 1 min 24 s; the cache restored in 4 s; `nix develop` and the check in 4 min 11 s, clippy's 14 s among them, 14 crates checked again |
-| `check` | Cold | 17 min 8 s | the disk freed in 2 min 17 s; `scripts/check.sh` in 13 min 57 s; the cache saved in 28 s, 1.2 GB |
-| `check` | Warm | 7 min 21 s | the disk freed in 1 min 16 s; the cache restored in 33 s; `scripts/check.sh` in 5 min 4 s |
-
-A second cold run, at commit `373a0a4` (run `42388743339`), took 9 min 12 s for `android` but
-27 min 33 s for `check`, the same build: clippy 11 min 50 s and the tests' build 10 min 54 s, where
-the run above took 13 min 57 s for the whole script. Cold runs spread that far from one runner to
-the next; why was not looked into. A cold run has no budget.
-
-The two jobs run side by side: the workflow lasts as long as `check`, under the 20-minute budget
-warm. The `android` job adds 7 billed minutes to a warm run and 10 to a cold one, as GitHub counts
-each job in whole minutes, rounded up. The runner had 14 GB free before its disk was freed (17 on
-run `42388743339`), 45 GB after; the `android` job used 11 to 12.
-
-The first runs, at commit `8c16e3f` (run `42382084036`), took 10 min 49 s cold and 7 min 2 s warm
-for `android`, built with debug info; the next, at `ddc6c5a` (run `42384547161`), 8 min 10 s: a
-cache saved with other build settings was restored and rebuilt in full, so the caches' keys now
-name the shell, the build settings, `Cargo.lock`, the workspace's manifests and
-`scripts/check.sh` ([`ci.yml`](../.github/workflows/ci.yml)).
-
 ## Apple Music's steps, M1.12 (2026-11-05 and 2026-11-06)
 
 How long Apple Music's steps take Opium on the owner's account, before and after
 `crates/apple-music`'s derived items were written again
-([M1.12](history.md#m110-to-m112--kopuzs-code-written-again)). Machine: AMD Ryzen 7 5800X, Linux
+([M1.12](https://github.com/Slime-Corp/Opium/blob/0ea8f0ca873936fd328172493d70a19214e44600/docs/history.md#m110-to-m112--kopuzs-code-written-again)). Machine: AMD Ryzen 7 5800X, Linux
 7.3.0, the owner's network. Command: `scripts/measure/cdm-cost.sh`, which runs release builds of
 [`am_cost.rs`](../crates/apple-music/examples/am_cost.rs), with the owner's go: one licence and one
 station batch on the owner's account a run, nothing played, nothing written to disk. Song
@@ -583,7 +252,7 @@ station batch on the owner's account a run, nothing played, nothing written to d
 ## The CDM, M1.11 (2026-11-05)
 
 What the browser's CDM costs Opium, before and after `crates/widevine` was written again
-([M1.11](history.md#m110-to-m112--kopuzs-code-written-again)); what is measured is set in
+([M1.11](https://github.com/Slime-Corp/Opium/blob/0ea8f0ca873936fd328172493d70a19214e44600/docs/history.md#m110-to-m112--kopuzs-code-written-again)); what is measured is set in
 [`specs/widevine-host.md`](specs/widevine-host.md#11-what-is-measured) §11. Machine: AMD Ryzen 7
 5800X, Linux 7.3.0. CDM: Widevine 4.10.3112.0, from Brave's profile. Command:
 `scripts/measure/cdm-cost.sh`, which runs release builds of
@@ -640,7 +309,7 @@ the owner's account a run, nothing played, nothing written to disk. Song 1463409
 ## Indexing an encrypted track, M1.10 (2026-11-05)
 
 What indexing an Apple-shaped file costs, before and after `crates/cenc` was written again
-([M1.10](history.md#m110-to-m112--kopuzs-code-written-again)); the budget is in
+([M1.10](https://github.com/Slime-Corp/Opium/blob/0ea8f0ca873936fd328172493d70a19214e44600/docs/history.md#m110-to-m112--kopuzs-code-written-again)); the budget is in
 [`specs/fmp4-cenc.md`](specs/fmp4-cenc.md#10-performance) §10. Machine: AMD Ryzen 7 5800X, Linux
 7.3.0, load average 0.8 to 4. Command: `cargo run --release -p cenc --example index_cost
 [fragments]` ([`index_cost.rs`](../crates/cenc/examples/index_cost.rs)), inside `nix develop`.
@@ -673,18 +342,6 @@ the new.
 - The first clean-room version indexed in 0.52 to 0.54 ms, slower than before; a second round made
   it 0.32 ms, and the third, which bounds the samples by the file's bytes, kept it so
   ([evidence](audits/2026-11-05-cenc-clean-room.md)).
-
-## CI on GitHub (2026-11-05)
-
-Runner: GitHub's `ubuntu-24.04`. Workflow: [`ci.yml`](../.github/workflows/ci.yml) at commit
-`7d4336a`, run `41950023132`, with the disk freed and the tests built without debug info.
-
-| Run | Cache | Duration | Cache saved |
-|---|---|---|---|
-| Cold | None | 24 min 3 s | 1.1 GB |
-| Warm (run `41952855207`) | Hit | 9 min 25 s: the disk freed in 3 min 46 s, the cache restored in 53 s, `scripts/check.sh` in 4 min 35 s | Not saved again (hit) |
-
-The run before (`41929905546`, without these changes) filled the runner's disk after 31 minutes.
 
 ## Baseline of the desktop app, before any budget (2026-11-05)
 
@@ -740,7 +397,7 @@ Wake-ups per thread at rest (median of the runs, all states alike):
 
 | Thread | Wake-ups/s | Cause |
 |---|---|---|
-| `connect` (Opium Connect's tokio runtime) | 3.8 (3.0 to 5.5); bursts of 40 to 100 in one second every 15 to 20 s | LAN, iroh and redial timers (`REDIAL` 5 s, `PING` 15 s): the stage 1 audit found these the wrong ones, `PING` running only on a connection; iroh's network report (every 20 to 26 s) and relay ping (15 s) wake it ([M1.8](#the-stage-audit-m18-2026-11-10)) |
+| `connect` (Opium Connect's tokio runtime) | 3.8 (3.0 to 5.5); bursts of 40 to 100 in one second every 15 to 20 s | LAN, iroh and redial timers (`REDIAL` 5 s, `PING` 15 s): the stage 1 audit found these the wrong ones, `PING` running only on a connection; iroh's network report (every 20 to 26 s) and relay ping (15 s) wake it ([M1.8](https://github.com/Slime-Corp/Opium/blob/0ea8f0ca873936fd328172493d70a19214e44600/docs/measurements.md#the-stage-audit-m18-2026-11-10)) |
 | `blocking-1` | 2.00, exactly | the `blocking` crate 1.7.0 (through zbus and async-fs): its idle thread waits 500 ms and no longer exits under the thread limit, so it loops forever. 1.6.2 let it exit. |
 | `theme-watch` | 1.00, exactly | `app.rs` `watch_theme`: polls the theme files' times every second |
 | `player` | 1.00, exactly | `player/src/engine.rs` `idle()`: 1 s `recv_timeout` with no sink; 250 ms (4/s) once a song is paused with a sink (read in the code, not measured: it needs playing) |

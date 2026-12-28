@@ -108,7 +108,7 @@ now, so it is not fit to hand to anyone else.
 - **A change**: [CONTRIBUTING.md](CONTRIBUTING.md#from-outside-the-project) says how to start, what
   a pull request proves and what the author checks.
 - **To understand the code**: [one page](docs/ARCHITECTURE.md#in-one-page) on its parts and flows,
-  then [the decisions](docs/adr/README.md) and their reasons. What changed for users is in the
+  then [the rules](docs/rules/README.md) and their reasons. What changed for users is in the
   [changelog](CHANGELOG.md).
 
 ## Credits
