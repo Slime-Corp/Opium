@@ -118,7 +118,8 @@ scripts/check.sh docs       # the documents only: sizes, rules, changelog, links
   says what it checks and what it does not.
 - `scripts/check.sh --fast` runs the documents' part, formatting, clippy, the check that no app is built
   with the fake services, and the measuring scripts' tests. It leaves out the tests, the code
-  documentation and the phone's part and says so. Test the crates you changed beside
+  documentation and the phone's part, and says so. Once built: 12 s with nothing changed, 20 s after a change of
+  the window, 33 s after one of `opium-core` (four jobs, on a loaded Ryzen 7 7800X3D, 2026-12-28). Test the crates you changed beside
   it; it never says that the work is done.
 - `scripts/check.sh docs` checks the documents alone. It fails when `AGENTS.md` passes 1,500 words or
   120 lines, or `docs/PLAN.md` 1,500 words: every agent reads both at every session, so their size is
