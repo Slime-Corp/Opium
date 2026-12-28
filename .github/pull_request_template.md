@@ -1,6 +1,6 @@
 <!--
-How to start is in CONTRIBUTING.md ("From outside the project"). A change that touches a decision
-(docs/adr/), a dependency, a service or a file's format starts from an issue.
+How to start is in CONTRIBUTING.md ("From outside the project"). A change that touches a rule
+marked (owner) in docs/rules/, a dependency, a service or a file's format starts from an issue.
 -->
 
 ## What and why
@@ -15,7 +15,7 @@ How to start is in CONTRIBUTING.md ("From outside the project"). A change that t
 - [ ] New behaviour is tested; a bug's fix comes with the test that failed before it.
 - [ ] Every document the change affects is updated; a change users see has its fragment in
       `changelog.d/`.
-- [ ] A decision a newcomer would question is a proposed ADR.
+- [ ] A rule this changes, or that a newcomer would question, is on its page of `docs/rules/`.
 - [ ] No token, account or other personal data is in the commits.
 
 ## Not verified

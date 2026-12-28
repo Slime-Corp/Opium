@@ -1,21 +1,45 @@
 # Architecture decision records
 
-An ADR records one decision: its context, the decision, the alternatives rejected and the
-consequences. Once accepted, only its status changes. To learn a topic's rule, read the one ADR whose
-status starts with "Accepted"; a superseded one only tells how the rule came to be.
+**History.** The rules in force are on the [pages of rules](../rules/README.md). An *ADR* tells why a decision was taken, what was
+refused and what was known on its date. No new one is written since 2026-12-28, and none is corrected but for a link.
 
-- A decision changed, even in part, is a new ADR that supersedes the old one and states the whole
-  rule then in force on its topic: its status is `Accepted; supersedes NNNN`, the old one's
-  `Superseded by NNNN`. One ADR is read for a topic, never a chain of amendments.
-- An ADR that holds several topics and changes on one of them alone is superseded in part: the new
-  one states that topic's rule whole, `Accepted; supersedes in part NNNN (the topic)`, the old one
-  `…; superseded in part by NNNN (the topic)`, and stays in force for the rest.
-- An ADR that adds a decision without changing one names the older in its context alone.
-- A precision decided while a milestone runs goes in the milestone's plan or in a new ADR, never
-  into an older ADR's status.
+**An ADR still rules in two cases**: its topic [has no page yet](#topics-without-a-page), or a page says that it still rules on a point. Read
+the one whose status starts with "Accepted", its *Decision* first; what a status names as superseded, whole or in part, no longer holds.
+Where a page and an ADR disagree, the page rules.
 
-New ADRs copy [`0000-template.md`](0000-template.md) and take the next free number. The index
-below is written by `scripts/adr-index.py --write`; `scripts/check.sh` checks it.
+## Topics without a page
+
+The stage that touches a topic writes its page first, with these ADRs in hand, then takes the topic off this list.
+
+| Topic | ADRs that rule meanwhile |
+|---|---|
+| What Opium is to become: public, platforms, order, optional pieces | [0068](0068-what-opium-is-to-become.md) |
+| The move to uwui, and the windows frozen until then | [0065](0065-todays-windows-frozen-until-uwui-replaces-them.md), [0066](0066-opium-moves-to-uwui-before-anything-else.md), [0060](0060-what-a-fetch-is-for-said-by-the-frozen-window.md) |
+| The shared layer: its parts, accounts, reads and changes, lists, common rules, what a service offers | [0095](0095-the-shared-layer-in-parts.md) to [0101](0101-the-shared-layer-built-one-service-first.md), [0057](0057-what-a-service-can-do-declared-by-the-service.md) |
+| Today's behaviour, held by the parity tests | [0094](0094-todays-behaviour-recorded-before-the-port.md), with [`parity.md`](../parity.md) |
+| The desktop's workings apart from its window, D-Bus | [0019](0019-the-workings-apart-from-the-drawing.md), [0020](0020-d-bus-over-async-io.md) |
+| The Android app | [0075](0075-the-android-app.md) |
+| Opium Connect: finding, pairing, forgetting, versions, away from home | [0076](0076-opium-connect-at-home-and-away.md), [0077](0077-a-forgotten-device-and-those-it-introduced.md), [0090](0090-connects-versions.md), [0091](0091-how-the-news-of-a-forgotten-device-travels.md) |
+| The shared state's merge by kind of data, and its messages | [0079](0079-the-shared-state-merged-and-sent-in-parts.md) |
+| What an older build keeps of a newer one's files, row by row | [0088](0088-what-an-older-opium-keeps-and-going-back-to-it.md) |
+| A second launch, handed to the instance that runs | [0081](0081-one-instance-per-profile.md) |
+| Closing the app, and the exit watch | [0082](0082-the-exit-watch-without-a-core-dump.md) |
+| The log's files, their size, and when a line is written | [0093](0093-the-log.md) |
+| The errors' kinds | [0092](0092-the-errors-kinds.md) |
+| The sound: the output, its treatments | [0005](0005-pipewire-at-each-tracks-own-rate.md), [0070](0070-the-sound-unchanged-by-default.md) |
+| One library, and the best copy of a song | [0007](0007-one-library-and-the-best-copy.md) |
+| Lyrics: their order, word by word | [0084](0084-the-lyrics-word-by-word-from-apple-music-alone.md) |
+| Discovery, the library's tools, the export | [0069](0069-discovery-the-library-and-notes.md), [0054](0054-a-minimal-export-at-the-first-release.md) |
+| Themes and the interface | [0071](0071-themes-and-the-interface.md) |
+| Actions for users' agents, and the `opium` command | [0072](0072-actions-for-users-agents-and-the-opium-command.md) |
+| The quality bar | [0067](0067-the-quality-bar.md), its budgets in the [roadmap](../ROADMAP.md#quality-bar) |
+| Fuzzing | [0064](0064-the-parsers-of-untrusted-data-fuzzed-two-ways.md) |
+| CI, and the Rust version | [0042](0042-ci-keeps-one-job-of-checks.md), [0083](0083-the-phones-ci-job-blocks.md), [0055](0055-rust-1-100-after-final-sign-outs.md) |
+| The licence, Kopuz's code, contributions | [0061](0061-the-licence-and-the-code-from-kopuz.md), [0050](0050-contributions-under-githubs-terms-alone.md) |
+| The app's names, and the desktop's id | [0049](0049-the-apps-names-and-its-desktop-id.md) |
+| The field watch | [0056](0056-the-field-watched-every-two-months.md) |
+
+## Index
 
 How the numbers came to be:
 

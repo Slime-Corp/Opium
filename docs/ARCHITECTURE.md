@@ -1,8 +1,7 @@
 # Architecture
 
-How the code is organised now, for a developer who has never seen it. Decisions and their reasons
-are in [`adr/`](adr/README.md); the contracts of each item are in the code's documentation; the
-words the project gives a meaning of its own, in the [glossary](glossary.md).
+How the code is organised now, for a developer who has never seen it. The rules to respect and
+their reasons are in [`rules/`](rules/README.md), and where a topic has no page yet, in [`adr/`](adr/README.md); the contracts of each item are in the code's documentation.
 
 ## In one page
 
@@ -335,7 +334,7 @@ its vault.
 
 ## Invariants and ownership
 
-Who owns what, as the code is now. The rules are in [`AGENTS.md`](../AGENTS.md#architecture-rules);
+Who owns what, as the code is now. The rules are in [`rules/`](rules/README.md) and [`AGENTS.md`](../AGENTS.md#rules-everywhere);
 where the code falls short of them is in the [known debt](debt.md).
 
 - **The services** belong to the backend's thread and its tokio runtime on the desktop, to the

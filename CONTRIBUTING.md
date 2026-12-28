@@ -1,8 +1,8 @@
 # Contributing
 
 How to set up the environment, the commands in detail, and how a change is made and checked. The
-rules for agents are in [`AGENTS.md`](AGENTS.md); the words the project gives a meaning of its own,
-in the [glossary](docs/glossary.md).
+rules that a change respects are in [`docs/rules/`](docs/rules/README.md); what binds agents besides, in
+[`AGENTS.md`](AGENTS.md).
 
 ## From outside the project
 
@@ -12,7 +12,8 @@ machine that the rest of this file names (`agent-headless`, `owner-desktop`, its
 phone). The window has only been run on NixOS: on another distribution the shell builds and tests,
 but the app may find no graphics driver and stop with `FailedToCreateSurfaceForAnyBackend`.
 
-1. **Start from an issue** when the change touches a decision ([`docs/adr/`](docs/adr/README.md)), a
+1. **Start from an issue** when the change touches a rule marked `(owner)`
+   ([`docs/rules/`](docs/rules/README.md), and the [ADRs still in force](docs/adr/README.md#topics-without-a-page)), a
    dependency, a service or a file's format: the owner decides those first. A fix can come straight
    as a pull request. The desktop's window (`crates/app-desktop`) and the phone's screens (`ui/`)
    take only fixes for a loss of data, a crash or a security flaw
@@ -109,7 +110,7 @@ since the copy is paired again: forget it again
 scripts/check.sh            # every check of the definition of done; what CI runs
 scripts/check.sh --fast     # before each commit: the same without the slow steps
 scripts/check.sh android    # inside `nix develop .#android`: the phone, core, Kotlin and APK
-scripts/check.sh docs       # the documents only: sizes, ADRs' index, changelog, links, in seconds
+scripts/check.sh docs       # the documents only: sizes, rules, changelog, links, in seconds
 ```
 
 - `scripts/check.sh` runs, in order: the documents' part below, formatting, clippy with warnings as
@@ -119,14 +120,13 @@ scripts/check.sh docs       # the documents only: sizes, ADRs' index, changelog,
   with the fake services, and the measuring scripts' tests. It leaves out the tests, the code
   documentation and the phone's part and says so. Test the crates you changed beside
   it; it never says that the work is done.
-- `scripts/check.sh docs` checks the documents alone. It fails when `AGENTS.md` passes 1,500 words
-  or `docs/PLAN.md` 2,000 (`wc -w`): every agent reads both at every session, so their size is
-  paid each time. Then it checks that the ADRs' index matches the ADRs and that none in force is amended by
-  another (`scripts/adr-index.py`), that each changelog fragment reads
+- `scripts/check.sh docs` checks the documents alone. It fails when `AGENTS.md` passes 1,500 words or
+  120 lines, or `docs/PLAN.md` 1,500 words: every agent reads both at every session, so their size is
+  paid each time. Then it checks the pages of rules (`scripts/rules.py`: their form, their length, and that the files and
+  names they cite still exist), that each changelog fragment reads
   (`scripts/changelog.py`), and the links between the tracked Markdown files (lychee, offline,
-  anchors included). Shorten a file that fails by moving its detail to its home: finished
-  milestones to [`docs/history.md`](docs/history.md), debt to [`docs/debt.md`](docs/debt.md),
-  commands to this file.
+  anchors included). Shorten a file that fails by moving its detail to its home: a rule to its
+  page, debt to [`docs/debt.md`](docs/debt.md), commands to this file. A milestone done leaves the PLAN: Git keeps it.
 - `scripts/check.sh android` runs clippy on `opium-ffi` for arm64 Android, warnings as errors, in
   `target-android`: the phone's core builds without the desktop's crates. Then it runs
   `./android/build-core.sh` and `gradle --no-daemon testDebugUnitTest assembleRelease`
@@ -643,10 +643,41 @@ from opening. The cause is not found. What follows is decided in
 
 1. Pick the current milestone in [`docs/PLAN.md`](docs/PLAN.md), or
    [start from an issue](#from-outside-the-project).
-2. Make the change, with its tests and its documentation.
-3. Run `scripts/check.sh`; run the app on a [throwaway profile](#a-throwaway-profile); measure what
+2. Read the rules of the files you change: `scripts/rules.py <path>` names their pages.
+3. Make the change, with its tests and its documentation. A rule changed changes its page in the same
+   commit.
+4. Run `scripts/check.sh`; run the app on a [throwaway profile](#a-throwaway-profile); measure what
    the milestone touches against the [quality bar](docs/ROADMAP.md#quality-bar), into
    [`docs/measurements.md`](docs/measurements.md).
-4. If users see the change, add [its fragment](changelog.d/README.md) to `changelog.d/`, never a line
+5. If users see the change, add [its fragment](changelog.d/README.md) to `changelog.d/`, never a line
    to `CHANGELOG.md`.
-5. Commit one logical change at a time, in English, subject in the imperative.
+6. If it changes the look, check it in each built-in theme, at the scales 1, 1.5 and 2.
+7. Commit one logical change at a time, in English, its subject in the imperative, saying what changes for
+   the user. Never commit code that fails the checks; add files by their paths. A red CI on `main` is
+   fixed before any new work.
+
+## How code and documents are written
+
+**Code:**
+
+- Plain: names that say what things are, one job for each function, the obvious solution over the clever
+  one. Comments say why; no commented-out code, no dead code.
+- One way to do a thing: search for a helper before writing one, and follow the conventions around it.
+- An abstraction needs a gain today. The standard library is not written again without a measurement.
+- A bug is fixed at its cause, after a test that fails; then looked for elsewhere.
+- Edge cases are tested: empty, huge, malformed, concurrent, interrupted. A test is deterministic. A check is never
+  weakened to make it pass: no test skipped, budget raised nor lint silenced without the owner's go.
+- Every `unsafe` block has a `// SAFETY:` that says why it is sound.
+- Every public item says what it does, its invariants, its errors and its panics.
+- A new dependency, service or host needs a reason, an alternative weighed, a licence compatible with the
+  GPL, and the owner's go.
+
+**Documents:**
+
+- In English, for a newcomer: plain words, the essential first, as short as complete. A term the project coins is
+  explained where it is used.
+- They describe the code as it is now, limits and debt included. No reference to a conversation that the reader
+  cannot see.
+- Each fact has one home, and the others link to it: a rule on its page, an item's contract in its
+  documentation, the parts in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md), what falls short in
+  [`docs/debt.md`](docs/debt.md).

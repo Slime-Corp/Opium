@@ -39,4 +39,4 @@ every tool of both shells.
   again; CONTRIBUTING.md says what to do.
 - Each push spends 7 more minutes of CI, 10 when the job's cache starts cold: when `Cargo.lock`,
   a manifest of the workspace, `scripts/check.sh` or the Android shell changed
-  ([measured](../measurements.md#the-android-shell-and-cis-android-job-m15-2026-11-07)).
+  ([measured](https://github.com/Slime-Corp/Opium/blob/0ea8f0ca873936fd328172493d70a19214e44600/docs/measurements.md#the-android-shell-and-cis-android-job-m15-2026-11-07)).

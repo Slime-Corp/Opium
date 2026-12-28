@@ -5,8 +5,8 @@ body:
   - type: markdown
     attributes:
       value: |
-        Opium's direction is in docs/ROADMAP.md and its decisions in docs/adr/. An idea that changes
-        a decision says which ADR, and what would make it worth changing.
+        Opium's direction is in docs/ROADMAP.md and its rules in docs/rules/, or in docs/adr/ where a
+        topic has no page yet. An idea that changes one says which, and what would make it worth changing.
   - type: textarea
     id: idea
     attributes:
@@ -15,7 +15,7 @@ body:
     validations:
       required: true
   - type: input
-    id: adr
+    id: rule
     attributes:
-      label: ADR it touches
-      description: Its number, if any.
+      label: Rule it touches
+      description: Its page, or the ADR's number, if any.

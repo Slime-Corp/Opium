@@ -12,8 +12,8 @@
 # left in `android/app/build`; CI uploads none.
 #
 # `scripts/check.sh docs` checks the documents only: the sizes of the files every agent reads at
-# every session, the ADRs' index and statuses, the changelog's fragments, and the links between the
-# Markdown files. The default part runs it first.
+# every session, the pages of rules, the changelog's fragments, and the links between the Markdown
+# files. The default part runs it first.
 #
 # `scripts/check.sh --fast` is for each commit: the default part without its slow steps, which it names at
 # its end. It never says that the work is done.
@@ -41,13 +41,13 @@ case "$part" in
         ;;
 esac
 
-# Fails when a file that every agent reads at every session outgrows its limit in words
-# (AGENTS.md, "Documentation").
+# Fails when a file that every agent reads at every session outgrows its limit in words;
+# scripts/rules.py holds AGENTS.md to a number of lines too.
 check_size() {
     local file=$1 limit=$2 words
     words=$(wc -w <"$file")
     if [ "$words" -gt "$limit" ]; then
-        echo "$file has $words words; keep it at most $limit (AGENTS.md, \"Documentation\")." >&2
+        echo "$file has $words words; keep it at most $limit (CONTRIBUTING.md, \"The checks\")." >&2
         exit 1
     fi
     echo "$file: $words words of $limit"
@@ -56,10 +56,10 @@ check_size() {
 check_documents() {
     step "document sizes"
     check_size AGENTS.md 1500
-    check_size docs/PLAN.md 2000
+    check_size docs/PLAN.md 1500
 
-    step "the ADRs' index and the changelog's fragments"
-    python3 -I scripts/adr-index.py
+    step "the pages of rules and the changelog's fragments"
+    python3 -I scripts/rules.py
     python3 -I scripts/changelog.py
     # The tests of the scripts that check the documents.
     python3 -I -B -m unittest discover --start-directory scripts --pattern "test_*.py"
