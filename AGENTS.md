@@ -84,7 +84,7 @@ What each page of rules holds is not repeated here.
 
 ## Done
 
-- `scripts/check.sh` passes, and `scripts/check.sh android` if the core or the phone changed; the program was run on a throwaway profile and
+- `scripts/check.sh` passes, and `scripts/check.sh android` if the phone or a crate that `opium-ffi` depends on changed; the program was run on a throwaway profile and
   behaved as expected. New behaviour is tested.
 - The budgets touched are measured and met, in [`docs/measurements.md`](docs/measurements.md), with the machine and its other load; the
   [stability scenarios](docs/ROADMAP.md#architecture-and-stability-scenarios) affected are checked.
@@ -95,8 +95,8 @@ What each page of rules holds is not repeated here.
 
 ## Stop and ask
 
-Before a decision that no rule covers, a request against the roadmap or a rule marked `(owner)`, a wrong plan, a growing milestone, a
-large rewrite, or a check that needs the owner's accounts, phone, speakers or window: give the options, plain trade-offs and a long-term
-recommendation, one decision at a time.
+Before a decision that no rule covers, a request against the roadmap, a rule marked `(owner)` or an ADR still in force, a wrong plan, a
+growing milestone, a large rewrite, or a check that needs the owner's accounts, phone, speakers or window: give the options, plain
+trade-offs and a long-term recommendation, one decision at a time.
 
 One agent at a time edits the PLAN, the architecture, `Cargo.toml`, `Cargo.lock` and `flake.nix`.
