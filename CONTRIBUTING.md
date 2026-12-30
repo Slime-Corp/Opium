@@ -312,11 +312,11 @@ headless scripts/measure/power-compare.sh <profile> <out>     # GPU power, close
 
 - Each runs in [a headless compositor](#a-headless-compositor), Yuna since 2026-12-24. The figures
   recorded before were taken in a headless Weston: measure both builds again to compare them.
-  So too once the machine's Yuna tiles new workspaces in dwindle
-  ([Yuna#64](https://github.com/Slime-Corp/Yuna/pull/64)): on the output above, Opium's window goes
+  So too against figures taken before 2026-12-30, when the machine's Yuna moved to dwindle and to
+  filling the output with a window alone
+  ([Yuna#64](https://github.com/Slime-Corp/Yuna/pull/64),
+  [Yuna#65](https://github.com/Slime-Corp/Yuna/pull/65)): on the output above, Opium's window went
   from 1256 to 2528 wide, with its whole sidebar and about twice the pixels.
-  `yuna msg request '{"kind":"set_tiling","tiling":"scrolling"}'`, run inside `agent-headless`
-  before Opium opens, keeps the old window.
 - `run.sh`, which every script starts the app through, loads no Widevine CDM unless `WIDEVINE_CDM`
   names one: the search would otherwise find the owner's under `$HOME`. The figures before M1.15 do
   not say whether one was loaded.
